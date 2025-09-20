@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Төрсөн өдрийн мэнд хүргэе! ЭНХЖИН 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Fredoka', cursive;
+            background: linear-gradient(135deg, #ffb3e6, #c7a3ff, #a8e6ff);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Sparkly background */
+        .sparkles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 3s infinite;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 3em;
+            color: #ff69b4;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-8px); }
+        }
+        
+        .game-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 20px 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            backdrop-filter: blur(15px);
+            border: 3px solid rgba(255, 182, 193, 0.3);
+        }
+        
+        /* Avatar Display */
+        .avatar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 30px 0;
+            gap: 40px;
+        }
+        
+        .avatar-display {
+            width: 280px;
+            height: 350px;
+            background: linear-gradient(135deg, #ffeaa7, #fab1a0);
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 5px solid #ff69b4;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .avatar-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shine 4s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .avatar-face {
+            font-size: 5em;
+            z-index: 3;
+            margin-bottom: 10px;
+        }
+        
+        .avatar-hair {
+            font-size: 3em;
+            z-index: 2;
+            margin-bottom: 5px;
+        }
+        
+        .avatar-outfit {
+            font-size: 3em;
+            z-index: 2;
+            margin-top: 5px;
+        }
+        
+        .avatar-accessories {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.5em;
+            z-index: 4;
+        }
+        
+        .avatar-makeup {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5em;
+            z-index: 4;
+        }
+        
+        /* Customization Panel */
+        .customization-panel {
+            flex: 1;
+            background: rgba(255, 182, 193, 0.2);
+            border-radius: 20px;
+            padding: 25px;
+            border: 3px solid rgba(255, 105, 180, 0.3);
+        }
+        
+        .customization-panel h3 {
+            color: #ff1493;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .customization-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 8px;
+            margin: 20px 0;
+        }
+        
+        .customization-table th {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.1em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .customization-table td {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .customization-table td:hover {
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        .option-cell {
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option-cell::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .option-cell:hover::before {
+            left: 100%;
+        }
+        
+        .option-cell.selected {
+            background: linear-gradient(135deg, #ff69b4, #ff1493) !important;
+            color: white;
+            border-color: #ff1493 !important;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.3);
+        }
+        
+        .option-emoji {
+            font-size: 2em;
+            margin-bottom: 8px;
+        }
+        
+        .option-name {
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+        
+        .option-btn {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            border: 3px solid transparent;
+            border-radius: 20px;
+            padding: 12px 15px;
+            font-family: 'Fredoka', cursive;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 0.9em;
+        }
+        
+        .option-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            background: linear-gradient(135deg, #ff8a95, #f8b5d1);
+        }
+        
+        .option-btn.selected {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            color: white;
+            border-color: #ff1493;
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.3);
+        }
+        
+        /* Ready Button */
+        .ready-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            border: 4px solid #ff1493;
+            border-radius: 30px;
+            padding: 20px 50px;
+            font-family: 'Fredoka', cursive;
+            font-size: 1.5em;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            margin: 30px 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.3);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ready-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+        
+        .ready-btn:hover::before {
+            left: 100%;
+        }
+        
+        .ready-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 20, 147, 0.4);
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+        }
+        
+        .ready-btn.show {
+            display: inline-block;
+            animation: readyButtonMove 3s infinite;
+        }
+        
+        @keyframes readyButtonMove {
+            0% { 
+                transform: translateY(0) scale(1);
+                box-shadow: 0 8px 25px rgba(255, 20, 147, 0.3);
+            }
+            25% { 
+                transform: translateY(-8px) scale(1.02);
+                box-shadow: 0 12px 30px rgba(255, 20, 147, 0.4);
+            }
+            50% { 
+                transform: translateY(-5px) scale(1.05);
+                box-shadow: 0 15px 35px rgba(255, 20, 147, 0.5);
+            }
+            75% { 
+                transform: translateY(-10px) scale(1.03);
+                box-shadow: 0 18px 40px rgba(255, 20, 147, 0.4);
+            }
+            100% { 
+                transform: translateY(0) scale(1);
+                box-shadow: 0 8px 25px rgba(255, 20, 147, 0.3);
+            }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Dinosaur Game */
+        .dino-container {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 20px 0;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            backdrop-filter: blur(15px);
+        }
+        
+        .dino-container.active {
+            display: block;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .dino-game {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .game-area {
+            width: 600px;
+            height: 300px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #87CEEB 0%, #98FB98 100%);
+            border-radius: 15px;
+            border: 4px solid #ff69b4;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .ground {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: linear-gradient(135deg, #8B4513, #A0522D);
+            border-top: 3px solid #654321;
+        }
+        
+        .dino-character {
+            position: absolute;
+            bottom: 60px;
+            left: 80px;
+            font-size: 3em;
+            z-index: 10;
+            transition: all 0.3s ease;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .dino-character.jumping {
+            animation: jump 0.6s ease-in-out;
+        }
+        
+        @keyframes jump {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-120px); }
+            100% { transform: translateY(0); }
+        }
+        
+        .obstacle {
+            position: absolute;
+            bottom: 50px;
+            right: -50px;
+            font-size: 2em;
+            z-index: 5;
+            animation: moveObstacle 2s linear infinite;
+        }
+        
+        @keyframes moveObstacle {
+            from { right: -50px; }
+            to { right: 650px; }
+        }
+        
+        .cloud {
+            position: absolute;
+            top: 20px;
+            font-size: 2em;
+            opacity: 0.7;
+            animation: moveCloud 8s linear infinite;
+        }
+        
+        @keyframes moveCloud {
+            from { right: -100px; }
+            to { right: 700px; }
+        }
+        
+        .dino-avatar {
+            text-align: center;
+        }
+        
+        .dino-avatar .avatar-display {
+            width: 200px;
+            height: 250px;
+            margin: 0 auto;
+        }
+        
+        .dino-avatar h3 {
+            color: #ff69b4;
+            margin-top: 20px;
+            font-size: 1.3em;
+        }
+        
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255, 182, 193, 0.2);
+            border-radius: 15px;
+            border: 2px solid rgba(255, 105, 180, 0.3);
+        }
+        
+        .score {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: #ff1493;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        
+        .high-score {
+            font-size: 1.2em;
+            color: #ff69b4;
+        }
+        
+        .dino-instructions {
+            background: rgba(255, 182, 193, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 2px solid rgba(255, 105, 180, 0.3);
+        }
+        
+        .dino-instructions h4 {
+            color: #ff1493;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .dino-instructions p {
+            color: #666;
+            font-size: 0.9em;
+            margin: 5px 0;
+        }
+        
+        .game-over {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: none;
+            z-index: 20;
+        }
+        
+        .game-over.show {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .restart-btn {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            border: none;
+            border-radius: 20px;
+            padding: 12px 25px;
+            font-family: 'Fredoka', cursive;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.3);
+        }
+        
+        .restart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+        }
+        
+        /* Ending Scene */
+        .ending-container {
+            display: none;
+            text-align: center;
+        }
+        
+        .ending-container.active {
+            display: block;
+            animation: fadeIn 1s ease-in;
+        }
+        
+        .birthday-image {
+            width: 400px;
+            height: 300px;
+            margin: 30px auto;
+            background: linear-gradient(135deg, #ff7675, #fd79a8);
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            color: white;
+            border: 5px solid #ff7675;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .birthday-message {
+            background: linear-gradient(135deg, #fd79a8, #fdcb6e);
+            color: white;
+            padding: 40px;
+            border-radius: 30px;
+            font-size: 1.4em;
+            line-height: 1.8;
+            margin: 30px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .avatar-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .puzzle-game {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .avatar-display {
+                width: 250px;
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sparkles" id="sparkles"></div>
+    
+    <div class="container">
+        <h1>🎂 Төрсөн өдрийн мэнд хүргэе! ЭНХЖИН 💖</h1>
+        
+        <!-- Character Customization Section -->
+        <div class="game-section" id="customization-section">
+            <h2>✨ Өөрийн дүрийг тохируулаарай! ✨</h2>
+            
+            <div class="avatar-container">
+                <div class="avatar-display" id="avatar-display">
+                    <div class="avatar-accessories" id="avatar-accessories"></div>
+                    <div class="avatar-makeup" id="avatar-makeup"></div>
+                    <div class="avatar-face" id="avatar-face">👩‍🦱</div>
+                    <div class="avatar-hair" id="avatar-hair">💇‍♀️</div>
+                    <div class="avatar-outfit" id="avatar-outfit">👗</div>
+                </div>
+                
+                <div class="customization-panel">
+                    <h3>🎨 Тохиргооны сонголтууд</h3>
+                    
+                    <table class="customization-table">
+                        <thead>
+                            <tr>
+                                <th>💇‍♀️ Үсний загвар</th>
+                                <th>👗 Хувцас</th>
+                                <th>💄 Нүүрний будалт</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="option-cell" data-type="hair" data-index="0">
+                                    <div class="option-emoji">👩🏻</div>
+                                </td>
+                                <td class="option-cell" data-type="outfit" data-index="0">
+                                    <div class="option-emoji">🥼</div>
+                                </td>
+                                <td class="option-cell" data-type="makeup" data-index="0">
+                                    <div class="option-emoji">😊</div>
+                                    <div class="option-name">Natural</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="option-cell" data-type="hair" data-index="1">
+                                    <div class="option-emoji">💇🏻‍♀️</div>
+                                </td>
+                                <td class="option-cell" data-type="outfit" data-index="1">
+                                    <div class="option-emoji">👗</div>
+                                </td>
+                                <td class="option-cell" data-type="makeup" data-index="1">
+                                    <div class="option-emoji">✨</div>
+                                    <div class="option-name">Glam</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="option-cell" data-type="hair" data-index="2">
+                                    <div class="option-emoji">👩🏼‍🦲</div>
+                                </td>
+                                <td class="option-cell" data-type="outfit" data-index="2">
+                                    <div class="option-emoji">👔</div>
+                                </td>
+                                <td class="option-cell" data-type="makeup" data-index="2">
+                                    <div class="option-emoji">🥰</div>
+                                    <div class="option-name">Cute</div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <button class="ready-btn" id="ready-btn">🎉 I'm Ready ! 🎉</button>
+        </div>
+        
+        <!-- Dinosaur Game Section -->
+        <div class="game-section dino-container" id="dino-section">
+            <h2>🦕 Динозаврын тоглоом! 🦕</h2>
+            <p>ЭНХЖИН-д саад тотгорыг даван төрсөн өдрийн баярын тэмдэглэлд хүрэхэд туслаарай!</p>
+            
+            <div class="game-info">
+                <div class="score">Оноо: <span id="score">0</span></div>
+                <div class="high-score">Дээд оноо: <span id="high-score">0</span></div>
+            </div>
+            
+            <div class="dino-game">
+                <div class="game-area" id="game-area">
+                    <div class="ground"></div>
+                    <div class="dino-character" id="dino-character">👩🏻</div>
+                    <div class="cloud">☁️</div>
+                    <div class="cloud" style="top: 60px; animation-delay: -3s;">☁️</div>
+                    
+                    <div class="game-over" id="game-over">
+                        <h3>Тоглоом дууслаа! 😢</h3>
+                        <p>Эцсийн оноо: <span id="final-score">0</span></p>
+                        <button class="restart-btn" id="restart-btn">🔄 Дахин оролд!</button>
+                    </div>
+                </div>
+                
+                <div class="dino-avatar">
+                    <div class="avatar-display" id="dino-avatar">
+                        <div class="avatar-accessories" id="dino-accessories"></div>
+                        <div class="avatar-makeup" id="dino-makeup"></div>
+                        <div class="avatar-face" id="dino-face">👩🏻</div>
+                        <div class="avatar-hair" id="dino-hair">💇‍♀️</div>
+                        <div class="avatar-outfit" id="dino-outfit">👗</div>
+                    </div>
+                    
+                    <div class="dino-instructions">
+                        <h4>🎮 Хэрхэн тоглох</h4>
+                        <p>• SPACEBAR эсвэл CLICK дарж үсэрч 👩🏻</p>
+                        <p>• Саад тотгорыг даван оноо аваарай!</p>
+                        <p>• 400 оноо хүрээд хожигдоорой! 🎯</p>
+                        <p>• Саад тотгортой мөргөлдөхгүй байгаарай! 💥</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Ending Section -->
+        <div class="game-section ending-container" id="ending-section">
+            <h2>🎉 Төрсөн өдрийн баяр хүргэе ээ! 🎉</h2>
+            
+            <!-- Birthday Photo -->
+            <div class="birthday-photo" style="width: 100%; max-width: 500px; margin: 30px auto; border-radius: 20px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.2);">
+                <img src="WhatsApp Image 2025-09-20 at 02.41.52_dfa95317.jpg" alt="Birthday celebration photo with friends" style="width: 100%; height: auto; display: block; border-radius: 20px;">
+            </div>
+            <div class="birthday-message">
+                <strong>заа! 🎂</strong><br><br>
+                You are a real girl's girl, and girliest girl.! 💖<br><br>
+                I'm so happy to have you as my friend! I admire your kindness, your strength, and the way you bring happiness to the people around you. You inspire me more than you know
+                Today, I just want you to feel as loved and special as you truly are. You deserve every smile, every hug, and every good thing that comes your way. 💖🌟<br><br>
+                <em>With all my love and appreciation,
+                    Beree  💕</em>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Character data from JSON
+        const characterData = {
+            "name": "Custom Character",
+            "appearance": {
+                "hair": {
+                    "style": "long straight",
+                    "color": "black",
+                    "accessories": ["yellow side blocks", "golden hairpin"]
+                },
+                "face": {
+                    "eyes": "big round black",
+                    "eyebrows": "slanted",
+                    "expression": "neutral"
+                },
+                "outfit": {
+                    "top": "red tunic with white trim",
+                    "bottom": "matching red pants",
+                    "shoes": "red boots"
+                }
+            },
+            "role": "dentist assistant",
+            "actions": [
+                "choose makeup",
+                "choose outfit",
+                "go to work",
+                "meet friend"
+            ],
+            "style": "cute Roblox-inspired"
+        };
+
+        // Extended customization options
+        const customizationOptions = {
+            hair: [
+                { name: "Урт шулуун хар үс", emoji: "👩🏻", accessories: "💍" },
+                { name: "Богино цайвар үс", emoji: "💇🏻‍♀️", accessories: "" },
+                { name: "Бөгж бөгж хүрэн үс", emoji: "👩🏼‍🦲", accessories: "🎀" }
+            ],
+            outfits: [
+                { name: "Шүдний эмчийн хавтас", emoji: "🥼", color: "pink" },
+                { name: "Энгийн даашинз", emoji: "👗", color: "purple" },
+                { name: "Баяр наадам хувцас", emoji: "👔", color: "blue" }
+            ],
+            makeup: [
+                { name: "Байгалийн", emoji: "😊", effect: "💄" },
+                { name: "Гоо сайхны", emoji: "✨", effect: "✨" },
+                { name: "Хөөрхөн", emoji: "🥰", effect: "💖" }
+            ]
+        };
+
+        // Game state
+        let gameState = {
+            selectedHair: null,
+            selectedOutfit: null,
+            selectedMakeup: null,
+            puzzleSolved: false
+        };
+
+        // Create sparkly background
+        function createSparkles() {
+            const sparklesContainer = document.getElementById('sparkles');
+            for (let i = 0; i < 60; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                sparkle.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                sparklesContainer.appendChild(sparkle);
+            }
+        }
+
+        // Generate customization options
+        function generateCustomizationOptions() {
+            // Add click event listeners to all option cells
+            const optionCells = document.querySelectorAll('.option-cell');
+            optionCells.forEach(cell => {
+                cell.addEventListener('click', () => {
+                    const type = cell.dataset.type;
+                    const index = parseInt(cell.dataset.index);
+                    selectOption(type, index);
+                });
+            });
+        }
+
+        // Select customization option
+        function selectOption(type, index) {
+            // Remove previous selection
+            document.querySelectorAll(`[data-type="${type}"]`).forEach(cell => {
+                cell.classList.remove('selected');
+            });
+
+            // Add selection to clicked cell
+            document.querySelector(`[data-type="${type}"][data-index="${index}"]`).classList.add('selected');
+
+            // Update game state
+            gameState[`selected${type.charAt(0).toUpperCase() + type.slice(1)}`] = index;
+
+            // Update avatar display
+            updateAvatarDisplay();
+
+            // Check if ready
+            checkIfReady();
+        }
+
+        // Update avatar display
+        function updateAvatarDisplay() {
+            const avatarFace = document.getElementById('avatar-face');
+            const avatarHair = document.getElementById('avatar-hair');
+            const avatarOutfit = document.getElementById('avatar-outfit');
+            const avatarAccessories = document.getElementById('avatar-accessories');
+            const avatarMakeup = document.getElementById('avatar-makeup');
+
+            // Update face based on makeup selection
+            if (gameState.selectedMakeup !== null) {
+                const makeup = customizationOptions.makeup[gameState.selectedMakeup];
+                avatarFace.textContent = makeup.emoji;
+                avatarMakeup.textContent = makeup.effect;
+            }
+
+            // Update hair
+            if (gameState.selectedHair !== null) {
+                const hair = customizationOptions.hair[gameState.selectedHair];
+                avatarHair.textContent = hair.emoji;
+                avatarAccessories.textContent = hair.accessories;
+            }
+
+            // Update outfit
+            if (gameState.selectedOutfit !== null) {
+                const outfit = customizationOptions.outfits[gameState.selectedOutfit];
+                avatarOutfit.textContent = outfit.emoji;
+            }
+            
+            // Update game character if we're in the game
+            if (document.getElementById('dino-section').classList.contains('active')) {
+                updateGameCharacter();
+            }
+        }
+
+        // Check if player is ready
+        function checkIfReady() {
+            const readyBtn = document.getElementById('ready-btn');
+            if (gameState.selectedHair !== null && 
+                gameState.selectedOutfit !== null && 
+                gameState.selectedMakeup !== null) {
+                readyBtn.classList.add('show');
+            }
+        }
+
+        // Dinosaur game variables
+        let dinoGame = {
+            score: 0,
+            highScore: 0,
+            isJumping: false,
+            isGameOver: false,
+            gameSpeed: 3.5, // Slower initial speed
+            obstacleInterval: null,
+            scoreInterval: null,
+            obstacles: []
+        };
+
+        // Initialize dinosaur game
+        function initializeDinoGame() {
+            resetGame();
+            addGameListeners();
+            startGame();
+            copyAvatarToDino();
+        }
+
+        // Reset game state
+        function resetGame() {
+            dinoGame.score = 0;
+            dinoGame.isJumping = false;
+            dinoGame.isGameOver = false;
+            dinoGame.gameSpeed = 3.5; // Slower initial speed
+            dinoGame.obstacles = [];
+            
+            document.getElementById('score').textContent = '0';
+            document.getElementById('high-score').textContent = dinoGame.highScore.toString();
+            document.getElementById('game-over').classList.remove('show');
+            
+            // Clear existing obstacles
+            document.querySelectorAll('.obstacle').forEach(obstacle => obstacle.remove());
+            
+            // Reset character position
+            const character = document.getElementById('dino-character');
+            character.classList.remove('jumping');
+            character.style.transform = 'translateY(0)';
+        }
+
+        // Start the game
+        function startGame() {
+            // Start obstacle spawning - longer interval for easier gameplay
+            dinoGame.obstacleInterval = setInterval(spawnObstacle, 2500);
+            
+            // Start score increment - faster scoring for easier win
+            dinoGame.scoreInterval = setInterval(incrementScore, 50);
+        }
+
+        // Spawn obstacles
+        function spawnObstacle() {
+            if (dinoGame.isGameOver) return;
+            
+            const gameArea = document.getElementById('game-area');
+            const obstacle = document.createElement('div');
+            obstacle.className = 'obstacle';
+            obstacle.textContent = '🌵';
+            obstacle.style.animationDuration = `${dinoGame.gameSpeed}s`;
+            
+            gameArea.appendChild(obstacle);
+            dinoGame.obstacles.push(obstacle);
+            
+            // Remove obstacle after animation
+            setTimeout(() => {
+                if (obstacle.parentNode) {
+                    obstacle.parentNode.removeChild(obstacle);
+                    dinoGame.obstacles = dinoGame.obstacles.filter(obs => obs !== obstacle);
+                }
+            }, dinoGame.gameSpeed * 1000);
+        }
+
+        // Increment score
+        function incrementScore() {
+            if (dinoGame.isGameOver) return;
+            
+            dinoGame.score += 2; // Faster scoring
+            document.getElementById('score').textContent = dinoGame.score;
+            
+            // Increase game speed every 200 points (slower progression)
+            if (dinoGame.score % 200 === 0) {
+                dinoGame.gameSpeed = Math.max(2.5, dinoGame.gameSpeed - 0.05); // Minimal speed increase
+            }
+            
+            // Check win condition
+            if (dinoGame.score >= 400) {
+                winGame();
+            }
+            
+            // Check collision
+            checkCollision();
+        }
+
+        // Make character jump
+        function jump() {
+            if (dinoGame.isJumping || dinoGame.isGameOver) return;
+            
+            const character = document.getElementById('dino-character');
+            character.classList.add('jumping');
+            dinoGame.isJumping = true;
+            
+            setTimeout(() => {
+                character.classList.remove('jumping');
+                dinoGame.isJumping = false;
+            }, 600); // Jump duration
+        }
+
+        // Check collision with obstacles
+        function checkCollision() {
+            const character = document.getElementById('dino-character');
+            const characterRect = character.getBoundingClientRect();
+            
+            dinoGame.obstacles.forEach(obstacle => {
+                const obstacleRect = obstacle.getBoundingClientRect();
+                
+                // More forgiving collision detection - only check if character is not jumping high enough
+                if (characterRect.right > obstacleRect.left &&
+                    characterRect.left < obstacleRect.right &&
+                    characterRect.bottom > obstacleRect.top + 20 && // Add buffer zone
+                    characterRect.top < obstacleRect.bottom &&
+                    !dinoGame.isJumping) { // Only collide if not jumping
+                    gameOver();
+                }
+            });
+        }
+
+        // Game over
+        function gameOver() {
+            if (dinoGame.isGameOver) return;
+            
+            dinoGame.isGameOver = true;
+            clearInterval(dinoGame.obstacleInterval);
+            clearInterval(dinoGame.scoreInterval);
+            
+            // Update high score
+            if (dinoGame.score > dinoGame.highScore) {
+                dinoGame.highScore = dinoGame.score;
+            }
+            
+            document.getElementById('final-score').textContent = dinoGame.score;
+            document.getElementById('game-over').classList.add('show');
+        }
+
+        // Win game
+        function winGame() {
+            if (dinoGame.isGameOver) return;
+            
+            dinoGame.isGameOver = true;
+            clearInterval(dinoGame.obstacleInterval);
+            clearInterval(dinoGame.scoreInterval);
+            
+            // Update high score
+            if (dinoGame.score > dinoGame.highScore) {
+                dinoGame.highScore = dinoGame.score;
+            }
+            
+            setTimeout(() => {
+                showEndingScene();
+            }, 1000);
+        }
+
+        // Add game event listeners
+        function addGameListeners() {
+            // Spacebar to jump
+            document.addEventListener('keydown', (e) => {
+                if (!document.getElementById('dino-section').classList.contains('active')) return;
+                
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    jump();
+                }
+            });
+            
+            // Click to jump
+            document.getElementById('game-area').addEventListener('click', () => {
+                jump();
+            });
+            
+            // Restart button
+            document.getElementById('restart-btn').addEventListener('click', () => {
+                resetGame();
+                startGame();
+            });
+        }
+
+        // Copy avatar to dino avatar display
+        function copyAvatarToDino() {
+            const dinoAvatar = document.getElementById('dino-avatar');
+            const mainAvatar = document.getElementById('avatar-display');
+            dinoAvatar.innerHTML = mainAvatar.innerHTML;
+            
+            // Also update the character in the game area
+            updateGameCharacter();
+        }
+        
+        // Update the game character based on customization choices
+        function updateGameCharacter() {
+            const gameCharacter = document.getElementById('dino-character');
+            
+            // Get the selected emoji from customization
+            let characterEmoji = '👩🏻'; // default
+            
+            if (gameState.selectedMakeup !== null) {
+                const makeup = customizationOptions.makeup[gameState.selectedMakeup];
+                characterEmoji = makeup.emoji || '👩🏻';
+            }
+            
+            // Also consider outfit selection for character appearance
+            if (gameState.selectedOutfit !== null) {
+                const outfit = customizationOptions.outfits[gameState.selectedOutfit];
+                // You could add outfit-specific character emojis here if needed
+            }
+            
+            gameCharacter.textContent = characterEmoji;
+        }
+
+        // Show ending scene
+        function showEndingScene() {
+            document.getElementById('dino-section').classList.remove('active');
+            document.getElementById('ending-section').classList.add('active');
+            
+            // Copy the customized avatar to the ending scene
+            copyAvatarToEnding();
+        }
+        
+        // Copy avatar to ending scene
+        function copyAvatarToEnding() {
+            const mainAvatar = document.getElementById('avatar-display');
+            const endingImage = document.getElementById('birthday-image');
+            
+            // Create a mini avatar display in the birthday image
+            endingImage.innerHTML = `
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+                    <div style="font-size: 3em; margin-bottom: 10px;">
+                        ${mainAvatar.querySelector('.avatar-face')?.textContent || '👩🏻'}
+                    </div>
+                    <div style="font-size: 2em;">
+                    </div>
+                </div>
+            `;
+        }
+
+        // Event listeners
+        document.getElementById('ready-btn').addEventListener('click', () => {
+            document.getElementById('customization-section').classList.add('hidden');
+            document.getElementById('dino-section').classList.add('active');
+            initializeDinoGame();
+        });
+
+        // Initialize game
+        function initGame() {
+            createSparkles();
+            generateCustomizationOptions();
+            
+            // Set default selections based on JSON data
+            selectOption('hair', 0); // Long straight black
+            selectOption('outfit', 0); // Dentist scrubs
+            selectOption('makeup', 0); // Natural
+            
+            // Add continuous sparkles
+            setInterval(() => {
+                const sparklesContainer = document.getElementById('sparkles');
+                const newSparkle = document.createElement('div');
+                newSparkle.className = 'sparkle';
+                newSparkle.style.left = Math.random() * 100 + '%';
+                newSparkle.style.top = Math.random() * 100 + '%';
+                newSparkle.style.animationDuration = '2s';
+                sparklesContainer.appendChild(newSparkle);
+                
+                setTimeout(() => {
+                    if (newSparkle.parentNode) {
+                        newSparkle.parentNode.removeChild(newSparkle);
+                    }
+                }, 2000);
+            }, 800);
+        }
+
+        // Start the game
+        initGame();
+    </script>
+</body>
+</html>👩🏼
